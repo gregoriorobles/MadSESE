@@ -1,0 +1,83 @@
+/* MadSESE - single stylesheet for all pages. No build step, no dependencies. */
+:root {
+    --bg: #ffffff; --bg-alt: #f4f6fa; --surface: #ffffff; --text: #171b2c; --muted: #5b6278;
+    --line: #e1e5ee; --accent: #0b7a53; --accent-soft: #e3f5ed; --night: #0b0a2e;
+    --radius: 14px;
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e1020; --bg-alt: #141729; --surface: #1a1e33; --text: #e8eaf4; --muted: #a2a9c0;
+        --line: #2a2f49; --accent: #42dca3; --accent-soft: #15352f;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.75rem; margin: 0 0 1.5rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 1rem; }
+.wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+.topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(8px);
+}
+.topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.75rem; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar a:hover { color: #42dca3; }
+.brand { font-weight: 800; letter-spacing: 0.02em; }
+.brand span { font-weight: 400; }
+.topbar ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+
+.hero {
+    background: linear-gradient(rgb(11 10 46 / 0.55), rgb(11 10 46 / 0.92)), var(--night) url(../images/coding-source-code.jpg) center / cover;
+    color: #fff; text-align: center; padding: clamp(4rem, 12vw, 8rem) 0;
+}
+.hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0 0 1rem; letter-spacing: -0.02em; }
+.hero p { margin: 0.25rem 0; font-size: 1.2rem; }
+.hero .meta { color: #b9bfdc; font-size: 1.05rem; }
+
+section { padding: 4rem 0; }
+section:nth-of-type(even) { background: var(--bg-alt); }
+.prose { max-width: 46rem; }
+.note { color: var(--muted); }
+
+.editions, .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.editions li, .cards li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.editions li > * { display: block; height: 100%; padding: 1.25rem; color: inherit; text-decoration: none; }
+.editions a:hover { border-radius: var(--radius); box-shadow: 0 0 0 2px var(--accent); }
+.editions strong { display: block; font-size: 1.15rem; }
+.editions a strong { color: var(--accent); }
+.editions span { color: var(--muted); font-size: 0.95rem; }
+.cards li { padding: 1rem 1.25rem; }
+.cards a { font-weight: 600; }
+.cards span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+.logos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); text-align: center; font-size: 0.9rem; }
+.logos a { display: block; text-decoration: none; color: inherit; }
+.logos img { display: block; margin: 0 auto 0.5rem; width: 6rem; height: 6rem; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.4rem; }
+
+.speaker { display: flex; flex-wrap: wrap-reverse; gap: 2rem; align-items: flex-start; margin-bottom: 2.5rem; }
+.speaker > div { flex: 1 1 24rem; }
+.speaker h3 { margin-top: 0; }
+.speaker img { width: 12rem; border-radius: var(--radius); }
+
+.schedule { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.schedule li { border-left: 2px solid var(--line); padding: 0.5rem 0 0.5rem 1.25rem; }
+.schedule .slot { border-left-color: var(--accent); margin-top: 0.75rem; font-weight: 700; color: var(--accent); }
+.schedule b { display: block; font-weight: 600; line-height: 1.4; }
+.schedule span { color: var(--muted); font-size: 0.95rem; }
+.schedule .slot span { font-weight: 400; margin-left: 0.35rem; }
+
+.map { width: 100%; height: 24rem; border: 1px solid var(--line); border-radius: var(--radius); }
+
+footer { background: var(--night); color: #b9bfdc; text-align: center; padding: 2rem 0; font-size: 0.9rem; }
+footer a { color: #fff; }
